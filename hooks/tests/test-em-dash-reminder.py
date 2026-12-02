@@ -55,6 +55,13 @@ CASES = [
     ('x.rst', 'new_string', 'word -- aside', 'remind'),
     ('README', 'new_string', 'text -- aside', 'remind'),
     ('x.md', 'new_string', 'run: git checkout -- f', 'remind'),
+    # TeX: '---' is the em-dash ligature and .tex is a doc ext, so
+    # the spaced surrogate applies wholesale too.
+    ('x.tex', 'new_string', 'word---aside', 'remind'),
+    ('x.tex', 'new_string', 'word -- aside', 'remind'),
+    ('x.tex', 'new_string', 'range 15--20~dB stays typography', 'silent'),
+    ('x.tex', 'new_string', '% ----------------', 'silent'),
+    ('x.tex', 'new_string', '$z^{-1}$', 'silent'),
     # Unspaced '--' never flags, even in docs.
     ('x.md', 'new_string', 'flags --dry-run and 1.0--2.0', 'silent'),
     # Code files: surrogate reminds only inside a comment.

@@ -258,3 +258,11 @@ Owner solo work on `main`, merged into `private`.
 - `recipes/git-privacy.md`: doc sync for `publish.sh` changes in the scripts repo (separate commit there).
   Graduation is now fully automatic: removing a `.gitprivate` entry makes the run synthesize one public-branch commit carrying the path's state at the unlist commit, so later picks diff on state the public side has; the manual `git show private:<path>` plant step retired to a harmless no-op note.
   `.gitprivate` format bullet notes trailing slashes are equivalent to bare paths (normalized at read time in publish.sh and both hooks).
+
+## 2026-12-02: MdStyle no-em-dash rule enforced on TeX
+
+- Motivation: ~97 `---` em-dashes landed in an agent-written `.tex` doc with no reminder; the rule was binding but unenforced for TeX (BACKLOG item).
+- `MdStyle.md`: scope line now lists TeX/LaTeX; "No em-dashes" notes `---`/`--` are the LaTeX dash ligatures, same rule.
+- `em-dash-reminder.py`: `.tex` joins `DOC_EXT` (spaced ` -- ` surrogate coverage comes free); `TEX_DASH` counts `---` in `.tex` only while `--` stays silent (`15--20` ranges are typography); docstring Method/Caveats and the reminder message updated.
+- `test-em-dash-reminder.py`: 5 TeX cases (remind on `word---aside` and the spaced surrogate; silent on `15--20~dB`, `% -------` dividers, `$z^{-1}$`); 26/26 pass.
+- `MAINTAINING.md` hook-table row updated.

@@ -1,6 +1,6 @@
 # Markdown Style Guide
 
-Conventions for writing prose across repos: documentation in Markdown, reStructuredText, or AsciiDoc, and prose in code comments.
+Conventions for writing prose across repos: documentation in Markdown, reStructuredText, AsciiDoc, or TeX/LaTeX, and prose in code comments.
 The rules below bind agents via the pointer in `agents/rules.md`; this document carries their rationale and the finer detail.
 
 ## Basics
@@ -73,6 +73,7 @@ Update it whenever work changes what it states: commands, prerequisites, and arc
 
 Use commas, colons, periods, or parentheses instead.
 This is an owner style preference enforced uniformly so the prose voice stays consistent across human- and agent-written docs.
+In TeX/LaTeX source the same rule applies to the ASCII ligatures: `---` typesets an em-dash and `--` an en-dash, so both count as dashes.
 
 ### Terse over tutorial
 
